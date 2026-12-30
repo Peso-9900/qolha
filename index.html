@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قولها Qolha — اتكلم عربي واكتب English</title>
+<meta name="description" content="كيبورد صوتي للموبايل: اضغط المايك، اتكلم عربي بلهجتك، والإنجليزي يظهر مكان الكتابة في أي تطبيق.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mint:#dff3e2; --mint2:#cdeed4; --green:#2fa84f; --dark:#1e5c33; --ink:#17301f;
+  --cream:#fff9ec; --pink:#ffd9e3; --yellow:#ffe9a8; --blue:#d3e9ff; --peach:#ffdfc9;
+  --card:#ffffff; --bg:#f4fbf2; --shadow:0 10px 30px rgba(30,92,51,.14);
+}
+body.night{
+  --mint:#14301e; --mint2:#1a4028; --green:#3fce6b; --dark:#b9f0c7; --ink:#eaffef;
+  --cream:#0d2114; --pink:#4a2432; --yellow:#4a3d14; --blue:#1c3550; --peach:#4a2f1c;
+  --card:#16301f; --bg:#0a1a0f; --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Baloo Bhaijaan 2','Rubik',system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;transition:background .4s,color .4s}
+.en{font-family:'Rubik',sans-serif;direction:ltr;unicode-bidi:embed}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 82%,transparent)}
+.nav{display:flex;align-items:center;gap:14px;padding:14px 0}
+.logo{font-size:30px;font-weight:800;color:var(--dark);text-decoration:none}
+.logo small{font-size:15px;color:var(--green)}
+.nav nav{margin-inline-start:auto;display:flex;gap:18px;align-items:center;font-weight:700}
+.nav nav a{text-decoration:none;opacity:.85}
+.nav nav a:hover{opacity:1;color:var(--green)}
+.btn{display:inline-block;background:var(--green);color:#fff!important;font-weight:800;font-size:19px;
+  padding:14px 30px;border-radius:999px;text-decoration:none;box-shadow:var(--shadow);
+  transition:transform .18s;border:3px solid var(--dark)}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.btn.ghost{background:var(--card);color:var(--dark)!important}
+.btn.small{font-size:16px;padding:9px 20px}
+#nightBtn{background:var(--card);border:3px solid var(--dark);border-radius:999px;font-size:18px;
+  width:46px;height:46px;cursor:pointer}
+.hero{position:relative;text-align:center;padding:56px 0 30px;
+  background:radial-gradient(600px 320px at 85% 0%,var(--mint2),transparent),
+             radial-gradient(700px 380px at 10% 20%,var(--yellow),transparent)}
+.pill{display:inline-block;background:var(--card);border:3px solid var(--dark);border-radius:999px;
+  padding:6px 18px;font-weight:800;color:var(--dark);transform:rotate(-2deg)}
+h1{font-size:clamp(44px,9vw,92px);line-height:1.12;font-weight:800;color:var(--dark);margin:18px 0 6px}
+h1 .hl{background:linear-gradient(transparent 58%,var(--yellow) 58%);padding:0 8px;border-radius:8px}
+h1 .en{color:var(--green)}
+.sub{font-size:clamp(18px,3.4vw,24px);font-weight:600;max-width:720px;margin:10px auto 26px;opacity:.92}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.note{margin-top:14px;font-weight:700;opacity:.75}
+.stage{position:relative;max-width:760px;margin:34px auto 0}
+.bubble{position:absolute;background:var(--card);border:3px solid var(--dark);border-radius:22px;
+  padding:10px 18px;font-weight:800;font-size:clamp(14px,2.6vw,19px);box-shadow:var(--shadow);
+  animation:float 4.5s ease-in-out infinite;z-index:2;max-width:46%}
+.bubble::after{content:"";position:absolute;bottom:-13px;width:20px;height:20px;background:var(--card);
+  border-inline-end:3px solid var(--dark);border-bottom:3px solid var(--dark);transform:rotate(45deg)}
+.b1{top:2%;inset-inline-start:0;background:var(--yellow)}
+.b1::after{inset-inline-start:34px;background:var(--yellow)}
+.b2{top:14%;inset-inline-end:0;background:var(--blue);animation-delay:1.2s}
+.b2::after{inset-inline-end:34px;background:var(--blue)}
+.b3{bottom:16%;inset-inline-start:-2%;background:var(--pink);animation-delay:2.1s}
+.b3::after{inset-inline-start:34px;background:var(--pink)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-13px) rotate(1.5deg)}}
+.mascot{width:min(430px,86vw);margin:0 auto;display:block;animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+section{padding:64px 0}
+h2{font-size:clamp(32px,6vw,52px);font-weight:800;color:var(--dark);text-align:center;line-height:1.25}
+h2 .en{color:var(--green)}
+.lead{text-align:center;font-size:20px;font-weight:600;opacity:.88;max-width:680px;margin:12px auto 36px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.step{background:var(--card);border:3px solid var(--dark);border-radius:30px;padding:28px 22px;text-align:center;
+  box-shadow:var(--shadow);transition:transform .2s}
+.step:hover{transform:translateY(-6px) rotate(-1deg)}
+.step .num{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;
+  font-size:27px;font-weight:800;color:#fff;border:3px solid var(--dark)}
+.step:nth-child(1) .num{background:var(--green)} .step:nth-child(2) .num{background:#f2a93b}
+.step:nth-child(3) .num{background:#e05260}
+.step h3{font-size:24px;color:var(--dark);margin-bottom:8px}
+.step p{font-weight:600;opacity:.88;font-size:17px}
+.demo{background:var(--mint);border-block:3px dashed var(--green)}
+.phone{max-width:520px;margin:0 auto;background:var(--card);border:4px solid var(--dark);border-radius:38px;
+  padding:22px;box-shadow:var(--shadow)}
+.chat{display:flex;flex-direction:column;gap:12px;min-height:150px}
+.msg{max-width:86%;padding:12px 18px;border-radius:22px;font-weight:700;font-size:18px;border:3px solid var(--dark)}
+.msg.ar{align-self:flex-start;background:var(--yellow);border-bottom-inline-start-radius:6px}
+.msg.en2{align-self:flex-end;background:var(--mint2);border-bottom-inline-end-radius:6px;direction:ltr;text-align:left;font-family:'Rubik',sans-serif}
+.msg .tag{display:block;font-size:12px;opacity:.65;font-weight:800}
+.demoRow{display:flex;gap:10px;margin-top:18px}
+.demoRow input{flex:1;font:inherit;font-weight:700;font-size:17px;padding:13px 18px;border-radius:999px;
+  border:3px solid var(--dark);background:var(--cream);color:var(--ink);min-width:0}
+.iconBtn{width:56px;height:56px;flex:none;border-radius:50%;border:3px solid var(--dark);cursor:pointer;
+  font-size:24px;background:var(--green);color:#fff;transition:transform .15s}
+.iconBtn:hover{transform:scale(1.08)}
+.iconBtn.live{background:#e05260;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.14)}}
+.chips{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.chip{background:var(--card);border:2.5px solid var(--dark);border-radius:999px;padding:7px 16px;
+  font:inherit;font-weight:800;cursor:pointer;color:var(--ink)}
+.chip:hover{background:var(--yellow)}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.feat{border:3px solid var(--dark);border-radius:30px;padding:26px;box-shadow:var(--shadow);transition:transform .2s}
+.feat:hover{transform:translateY(-6px) rotate(1deg)}
+.feat .ico{font-size:42px}
+.feat h3{font-size:23px;color:var(--dark);margin:8px 0 6px}
+.feat p{font-weight:600;opacity:.9}
+.f1{background:var(--mint)} .f2{background:var(--yellow)} .f3{background:var(--pink)}
+.f4{background:var(--blue)} .f5{background:var(--peach)} .f6{background:var(--mint2)}
+.faq{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+details{background:var(--card);border:3px solid var(--dark);border-radius:24px;padding:18px 24px;box-shadow:var(--shadow)}
+summary{font-weight:800;font-size:20px;color:var(--dark);cursor:pointer}
+details p{margin-top:10px;font-weight:600;opacity:.9}
+.final{text-align:center;background:radial-gradient(640px 340px at 50% 0%,var(--mint2),transparent)}
+footer{padding:34px 0 44px;text-align:center;font-weight:700;opacity:.8}
+.wave{display:block;width:100%;height:56px}
+@media(max-width:640px){.nav nav a:not(.btn){display:none}.bubble{font-size:13px;padding:8px 12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#">🎙️ قولها <small class="en">Qolha</small></a>
+  <nav>
+    <a href="#how">بيشتغل إزاي؟</a><a href="#demo">جرّب</a><a href="#feats">المميزات</a><a href="#faq">أسئلة</a>
+    <button id="nightBtn" title="الوضع الليلي">🌙</button>
+    <a class="btn small" href="qolha.apk" download>نزّل التطبيق ⬇️</a>
+  </nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="pill">كيبورد صوتي للموبايل 📱 مجاني</span>
+  <h1>اتكلم <span class="hl">بالعربي</span>…<br>واكتب <span class="en">English</span> ✨</h1>
+  <p class="sub">فكّر بلهجتك وقولها مرة واحدة. «قولها» كيبورد في موبايلك بيحوّل كلامك العربي لإنجليزي واضح مكان ما بتكتب — في واتساب، الإيميل، أو برومبت لأي AI. أو يكتبه عربي زي ما قلته بالزبط.</p>
+  <div class="cta">
+    <a class="btn" href="qolha.apk" download>⬇️ نزّل لأندرويد</a>
+    <a class="btn ghost" href="#demo">شوفه بيشتغل ▶️</a>
+  </div>
+  <p class="note">ملف APK صغير • من غير حساب • من غير كارت</p>
+
+  <div class="stage">
+    <div class="bubble b1">أجّلنا الـ meeting لبكرة يا جماعة 🙌</div>
+    <div class="bubble b2 en">We moved the meeting to tomorrow, team!</div>
+    <div class="bubble b3">ابعتلي اللينك على طول 🚀</div>
+    <!-- Mascot: original microphone character -->
+    <svg class="mascot" viewBox="0 0 440 360" role="img" aria-label="شخصية قولها الميكروفون">
+      <ellipse cx="220" cy="330" rx="130" ry="18" fill="rgba(30,92,51,.15)"/>
+      <path d="M70 300 Q220 250 370 300 L340 322 Q220 292 100 322 Z" fill="#fff" stroke="#1e5c33" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M220 268 L370 300 L300 306 Z" fill="#dff3e2" stroke="#1e5c33" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="172" y="52" width="96" height="150" rx="48" fill="#2fa84f" stroke="#1e5c33" stroke-width="6"/>
+      <path d="M186 92 h68 M186 118 h68 M186 144 h68" stroke="#b9f0c7" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="202" cy="104" r="7" fill="#17301f"/><circle cx="238" cy="104" r="7" fill="#17301f"/>
+      <circle cx="204.5" cy="101.5" r="2.4" fill="#fff"/><circle cx="240.5" cy="101.5" r="2.4" fill="#fff"/>
+      <path d="M204 132 Q220 146 236 132" fill="none" stroke="#17301f" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="186" cy="124" r="9" fill="#ffb3c2" opacity=".85"/><circle cx="254" cy="124" r="9" fill="#ffb3c2" opacity=".85"/>
+      <path d="M132 150 a88 88 0 0 0 176 0" fill="none" stroke="#1e5c33" stroke-width="10" stroke-linecap="round"/>
+      <path d="M220 238 v34 M182 282 h76" stroke="#1e5c33" stroke-width="10" stroke-linecap="round"/>
+      <path d="M176 168 Q128 150 112 106" fill="none" stroke="#1e5c33" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="110" cy="100" r="13" fill="#ffe9a8" stroke="#1e5c33" stroke-width="5"/>
+      <path d="M264 168 Q316 196 338 168" fill="none" stroke="#1e5c33" stroke-width="11" stroke-linecap="round"/>
+      <rect x="322" y="118" width="62" height="92" rx="13" fill="#17301f"/>
+      <rect x="330" y="130" width="46" height="58" rx="7" fill="#dff3e2"/>
+      <path d="M338 146 h30 M338 160 h22" stroke="#2fa84f" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="353" cy="199" r="4.5" fill="#dff3e2"/>
+      <text x="84" y="60" font-size="30">✨</text><text x="338" y="66" font-size="26">💬</text>
+      <text x="52" y="210" font-size="24">🎵</text>
+    </svg>
+  </div>
+</div></div>
+
+<svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none"><path d="M0 30 Q180 0 360 30 T720 30 T1080 30 T1440 30 V56 H0 Z" fill="var(--mint)"/></svg>
+
+<section id="how" style="background:var(--mint);padding-top:26px"><div class="wrap">
+  <h2>أخيرًا… كيبورد <span class="en">بيتكلم لغتك</span> 🗣️</h2>
+  <p class="lead">ثلاث خطوات وخلاص، في أي تطبيق على موبايلك.</p>
+  <div class="steps">
+    <div class="step"><div class="num">١</div><h3>حط المؤشر مكان الكتابة</h3><p>افتح واتساب أو الإيميل أو أي شات، واختار كيبورد «قولها» من زر 🌐.</p></div>
+    <div class="step"><div class="num">٢</div><h3>اضغط المايك واتكلم</h3><p>قول بلهجتك عادي، وخلّط إنجليزي في النص براحتك. هو سامعك وبيكتب كلامك قدامك.</p></div>
+    <div class="step"><div class="num">٣</div><h3>الإنجليزي يظهر مكانك</h3><p>اختار «عربي ← English» للترجمة، أو «عربي زي ما هو» لو عايز كلامك زي ما قلته.</p></div>
+  </div>
+</div></section>
+
+<section class="demo" id="demo"><div class="wrap">
+  <h2>جرّبه <span class="en">دلوقتي</span> 🎧</h2>
+  <p class="lead">اكتب أو اتكلم بالعربي، وشوف الإنجليزي بيطلع إزاي.</p>
+  <div class="phone">
+    <div class="chat" id="chat">
+      <div class="msg ar"><span class="tag">إنت قلت 🎙️</span>اممم… خلّينا نأجّل الـ meeting لبكرة عشان الفريق يلحق يراجع الأرقام.</div>
+      <div class="msg en2"><span class="tag">Qolha wrote ✍️</span>Let's move the meeting to tomorrow so the team has time to review the numbers.</div>
+    </div>
+    <div class="demoRow">
+      <input id="demoIn" placeholder="اكتب بالعربي هنا… أو اضغط المايك">
+      <button class="iconBtn" id="micBtn" title="اتكلم">🎤</button>
+      <button class="iconBtn" id="goBtn" title="ترجم" style="background:#f2a93b">⬅️</button>
+    </div>
+    <div class="chips">
+      <button class="chip">أنا رايح الجامعة بكرة بدري</button>
+      <button class="chip">ابعتلي التقرير قبل ما تروح</button>
+      <button class="chip">شكرًا جدًا على مساعدتك النهارده</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="feats"><div class="wrap">
+  <h2>ليه <span class="en">قولها؟</span> 💚</h2>
+  <p class="lead">صغير، سريع، وبيفهمك من غير ما تغيّر طريقة كلامك.</p>
+  <div class="feats">
+    <div class="feat f1"><div class="ico">🇪🇬</div><h3>بيفهم لهجتك</h3><p>اتكلم مصري على طبيعتك، مش لازم فصحى. التعرف على الصوت مضبوط على العربي المصري.</p></div>
+    <div class="feat f2"><div class="ico">⌨️</div><h3>في أي تطبيق</h3><p>لأنه كيبورد، بيشتغل في كل حتة بتكتب فيها: واتساب، جيميل، نوتس، وشات الـ AI.</p></div>
+    <div class="feat f3"><div class="ico">🔀</div><h3>وضعين بضغطة</h3><p>«عربي ← English» للترجمة الفورية، أو «عربي زي ما هو» للإملاء العربي النضيف.</p></div>
+    <div class="feat f4"><div class="ico">🌐</div><h3>رجوع سريع لكيبوردك</h3><p>زر الكرة الأرضية يبدّلك لكيبوردك العادي في ثانية، وترجع لقولها وقت ما تحتاجها.</p></div>
+    <div class="feat f5"><div class="ico">🪶</div><h3>خفيف جدًا</h3><p>حجم التطبيق كيلوبايتات معدودة، بيتنزّل ويتثبّت في لحظات ومش بياكل مساحة.</p></div>
+    <div class="feat f6"><div class="ico">🤖</div><h3>صاحب البرومبتات</h3><p>قول فكرتك بالعربي وخد برومبت إنجليزي جاهز تلزقه في أي أداة ذكاء اصطناعي.</p></div>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:10px"><div class="wrap">
+  <h2>أسئلة <span class="en">بتتسأل كتير</span> ❓</h2>
+  <p class="lead"></p>
+  <div class="faq">
+    <details><summary>لازم أتكلم فصحى؟</summary><p>لأ خالص. اتكلم بلهجتك المصرية عادي، وخلّط كلمات إنجليزي في النص لو حابب.</p></details>
+    <details><summary>أفعّله إزاي بعد التثبيت؟</summary><p>افتح تطبيق «قولها» وهيمشيك في ٣ خطوات: تفعيل الكيبورد من الإعدادات، اختياره، والسماح للمايكروفون. بعدها هتلاقيه في أي مكان كتابة.</p></details>
+    <details><summary>بيشتغل من غير نت؟</summary><p>التعرف على الصوت والترجمة بيحتاجوا إنترنت. من غير نت مش هيقدر يسمعك ولا يترجم.</p></details>
+    <details><summary>أقدر أكتب عربي من غير ترجمة؟</summary><p>أيوه، بدّل الوضع من الكيبورد نفسه لـ«عربي زي ما هو» وهيكتب كلامك بالعربي زي ما قلته.</p></details>
+    <details><summary>هو بيسمعني طول الوقت؟</summary><p>لأ. بيسمع بس لما تضغط زر المايك بنفسك، وبيقف لما تخلص كلامك.</p></details>
+    <details><summary>ليه التثبيت بيطلب سماح من مصادر غير معروفة؟</summary><p>لأن التطبيق بيتنزّل مباشرة من الموقع ده مش من متجر Play. اسمح بالتثبيت مرة واحدة وهيشتغل عادي.</p></details>
+  </div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <span class="pill">قولها… بالإنجليزي 😉</span>
+  <h2 style="margin-top:16px">جاهز تتكلم <span class="en">وتكتب English؟</span></h2>
+  <p class="lead">نزّله دلوقتي وجرّبه في أول رسالة.</p>
+  <a class="btn" href="qolha.apk" download>⬇️ نزّل قولها لأندرويد</a>
+  <p class="note">أندرويد 8 أو أحدث • مجاني</p>
+</div></section>
+
+<footer><div class="wrap">
+  🎙️ قولها <span class="en">Qolha</span> — اتكلم عربي، واكتب English<br>
+  صنعها بيسو بحب 💚
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+$('#nightBtn').onclick=()=>{document.body.classList.toggle('night');
+  $('#nightBtn').textContent=document.body.classList.contains('night')?'☀️':'🌙';};
+
+const chat=$('#chat'), input=$('#demoIn');
+function addMsg(cls,tag,text){
+  const d=document.createElement('div');d.className='msg '+cls;
+  d.innerHTML='<span class="tag"></span>';d.querySelector('.tag').textContent=tag;
+  d.appendChild(document.createTextNode(text));chat.appendChild(d);
+  d.scrollIntoView({behavior:'smooth',block:'nearest'});return d;
+}
+async function translate(ar){
+  addMsg('ar','إنت قلت 🎙️',ar);
+  const wait=addMsg('en2','Qolha is writing ✍️','…');
+  try{
+    const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=ar&tl=en&dt=t&q='+encodeURIComponent(ar));
+    const j=await r.json();
+    wait.lastChild.textContent=j[0].map(p=>p[0]).join('');
+  }catch(e){
+    try{
+      const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(ar)+'&langpair=ar|en');
+      const j=await r.json();
+      wait.lastChild.textContent=j.responseData.translatedText;
+    }catch(e2){ wait.lastChild.textContent='(الترجمة مش متاحة دلوقتي — جرّب تاني بعد شوية)'; }
+  }
+}
+function go(){const v=input.value.trim();if(!v)return;input.value='';translate(v);}
+$('#goBtn').onclick=go;
+input.addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>translate(c.textContent.trim()));
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const mic=$('#micBtn');
+if(SR){
+  const rec=new SR();rec.lang='ar-EG';rec.interimResults=true;
+  let final='';
+  rec.onresult=e=>{final='';for(const r of e.results)final+=r[0].transcript;input.value=final;};
+  rec.onend=()=>{mic.classList.remove('live');mic.textContent='🎤';if(final.trim()){input.value='';translate(final.trim());}};
+  rec.onerror=()=>{mic.classList.remove('live');mic.textContent='🎤';};
+  mic.onclick=()=>{try{rec.start();mic.classList.add('live');mic.textContent='⏹️';}catch(e){}};
+}else{
+  mic.onclick=()=>alert('المتصفح ده مش بيدعم التعرف على الصوت. جرّب كروم، أو اكتب بالعربي واضغط السهم.');
+}
+</script>
+</body>
+</html>
